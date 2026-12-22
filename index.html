@@ -33,6 +33,25 @@ button{font:inherit;color:inherit}
 #hud-top{top:12px;justify-content:space-between}
 #hud-top h1{margin:0;font-family:var(--font-display);font-weight:400;font-size:22px;letter-spacing:.04em;text-shadow:0 2px 12px rgba(0,0,0,.7)}
 #hud-top h1 small{display:block;font-family:var(--font-body);font-size:11px;letter-spacing:.12em;color:#b9c6cc;margin-top:2px}
+.hud-btns{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+#hud-top{align-items:flex-start!important}
+a.pill-btn{text-decoration:none;display:inline-block}
+#modal{position:fixed;inset:0;z-index:20;background:rgba(5,8,10,.72);display:grid;place-items:center;padding:16px}
+#modal[hidden]{display:none}
+.mcard{width:min(520px,100%);max-height:100%;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px 22px;line-height:1.7;-webkit-user-select:text;user-select:text}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.mhead h2{margin:0;font-size:18px}
+.mcard h3{margin:16px 0 4px;font-size:14px;color:var(--amber)}
+.mcard ol,.mcard ul{margin:4px 0;padding-left:1.3em;font-size:14px}
+.mcard label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+.mcard input,.mcard textarea{width:100%;background:var(--ink);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:16px;-webkit-user-select:text;user-select:text}
+.mcard textarea{min-height:120px;resize:vertical}
+.hp{position:absolute;left:-9999px}
+.send{margin-top:14px;border:0;border-radius:12px;background:var(--amber);color:var(--amber-ink);font-weight:700;padding:11px 22px;cursor:pointer}
+.send:disabled{opacity:.5}
+.note{font-size:12px;color:var(--muted)}
+#req-result{font-size:14px;margin:10px 0 0}
+#req-fallback a{color:var(--water)}
 .pill-btn{pointer-events:auto;border:1px solid var(--line);background:rgba(22,29,34,.78);backdrop-filter:blur(6px);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:500;cursor:pointer;color:var(--fg)}
 .pill-btn:hover{border-color:var(--water)}
 .pill-btn[aria-pressed="false"]{color:var(--muted)}
@@ -107,7 +126,13 @@ button{font:inherit;color:inherit}
   #actions button{white-space:nowrap}
   #btnPour{min-height:54px;font-size:16px;letter-spacing:0;min-width:0}
   #btnClear,#btnOrder,#btnRemake{padding:0 12px;font-size:13px}
-  #toast{top:58px}
+  #toast{top:110px}
+  #hud-top h1 small{display:none}
+  #hud-top{flex-direction:column;gap:4px;top:8px}
+  #hud-top h1{font-size:15px}
+  .hud-btns{justify-content:flex-start;flex-wrap:nowrap;gap:4px}
+  #hud-top .pill-btn{padding:4px 8px;font-size:11px;white-space:nowrap}
+  .gauge-foot{display:none}
   .chip{min-height:84px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -120,7 +145,13 @@ button{font:inherit;color:inherit}
     <canvas id="gl" aria-label="3Dのバーカウンター。ドラッグで視点を回せます。お客さんをタップで注文を選べます"></canvas>
     <div class="hud" id="hud-top">
       <h1>注ぐだけバー<small>ドラッグで視点 / お客さんをタップで選択</small></h1>
-      <button class="pill-btn" id="snd" aria-pressed="true">音 ON</button>
+      <div class="hud-btns">
+        <button class="pill-btn" data-modal="help">遊び方</button>
+        <button class="pill-btn" data-modal="news">更新情報</button>
+        <button class="pill-btn" data-modal="req">要望を送る</button>
+        <a class="pill-btn" id="btnX" target="_blank" rel="noopener" href="https://x.com/intent/post">Xに投稿</a>
+        <button class="pill-btn" id="snd" aria-pressed="true">音 ON</button>
+      </div>
     </div>
     <div id="toast" role="status" aria-live="polite"></div>
     <div class="hud" id="gauge">
@@ -167,6 +198,38 @@ button{font:inherit;color:inherit}
   </aside>
 </div>
 
+<div id="modal" hidden>
+  <div class="mcard" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <div class="mhead"><h2 id="m-title">遊び方</h2><button class="pill-btn" id="m-close">閉じる</button></div>
+    <div id="m-help">
+      <h3>お客さんに飲み物を出す</h3>
+      <ol><li>お客さんの吹き出しで注文を確認します（タップで相手を選べます）。</li><li>「容器」「中身」「飾り」を注文どおりに選びます。</li><li>「押して注ぐ」を押し続けます（パソコンはスペースキーでもOK）。</li><li>ゲージが80〜97%（黄色の範囲）になったら離します。</li><li>「お客さんに出す」を押します。</li></ol>
+      <h3>まちがえたら</h3>
+      <ul><li>お客さんが怒ります。「作り直す」を押すと、もう一度作れます。</li><li>入れすぎたら「空にする」でやり直せます。</li></ul>
+      <h3>画面の操作</h3>
+      <ul><li>ドラッグで視点を回します。ホイールでズームします。</li><li>「Xに投稿」で、今の成績をポストできます。投稿前にXの画面で内容を直せます。</li></ul>
+    </div>
+    <div id="m-news" hidden>
+      <h3>2026年12月22日</h3><ul><li>すべての容器で「ちょうどいい」の判定と注ぐ時間をそろえました（泡も量に入ります）。</li><li>飾りを11種類追加しました（全21種類）。</li><li>遊び方、更新情報、要望フォーム、Xへの投稿を追加しました。</li></ul>
+      <h3>2026年12月21日</h3><ul><li>容器・中身・飾りを追加し、質感を改良しました。</li><li>お客さんが3Dで登場し、まちがえると怒るようになりました。</li><li>作り直しボタンを追加し、注ぐ音を本物の録音にしました。</li></ul>
+      <h3>2026年12月19日</h3><ul><li>お客さんの注文と、正解・まちがいの効果音を追加しました。</li></ul>
+      <h3>2026年12月18日</h3><ul><li>「注ぐだけバー」ができました。</li></ul>
+    </div>
+    <div id="m-req" hidden>
+      <p>欲しい機能や、追加してほしいものを書いてください。</p>
+      <form id="req-form">
+        <label for="req-name">お名前（なくてもOK）</label><input id="req-name" maxlength="40" autocomplete="off">
+        <label for="req-msg">ご要望</label><textarea id="req-msg" maxlength="1000" required></textarea>
+        <input class="hp" id="req-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="send" id="req-send" type="submit">送る</button>
+      </form>
+      <p id="req-result" role="status"></p>
+      <p id="req-fallback" hidden><a id="req-mail" href="#">メールアプリで送る</a></p>
+      <p class="note">内容は送信サービス FormSubmit を通じて、作者にメールで届きます。個人情報は書かないでください。</p>
+    </div>
+  </div>
+</div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function(){
@@ -179,7 +242,7 @@ function pick(a){return a[Math.floor(Math.random()*a.length)];}
 var DRINKS = [
   {id:'water',  name:'水',            color:0xbfe6ff, op:.45, fizz:0, foam:0,   bottle:0xcfeaff, bop:.55, label:'#2b7da8', v:1},
   {id:'soda',   name:'炭酸水',        color:0xd5f1ff, op:.38, fizz:1, foam:0,   bottle:0xcfeaff, bop:.55, label:'#3a9ac0', v:1},
-  {id:'cola',   name:'コーラ',        color:0x2a0f06, op:.96, fizz:1, foam:.05, bottle:0x4a1a0c, bop:1,  label:'#c8252b', v:1},
+  {id:'cola',   name:'コーラ', fc:0xc9a184,        color:0x2a0f06, op:.96, fizz:1, foam:.05, bottle:0x4a1a0c, bop:1,  label:'#c8252b', v:1},
   {id:'ginger', name:'ジンジャーエール',color:0xd9a441,op:.62, fizz:1, foam:0,   bottle:0xd9a441, bop:.7, label:'#a8741a', v:1},
   {id:'melon',  name:'メロンソーダ',  color:0x4fe08a, op:.8,  fizz:1, foam:0,   bottle:0x39b86c, bop:.8, label:'#1f8f4f', v:1},
   {id:'blue',   name:'ブルーハワイ',  color:0x2aa8ff, op:.82, fizz:1, foam:0,   bottle:0x1b88d8, bop:.8, label:'#0d5fa8', v:1},
@@ -192,12 +255,12 @@ var DRINKS = [
   {id:'milk',   name:'ミルク',        color:0xfbf7ee, op:.99, fizz:0, foam:0,   bottle:0xf4f1ea, bop:1,  label:'#4a7fc0', v:.9},
   {id:'berry',  name:'いちごミルク',  color:0xff9fba, op:.97, fizz:0, foam:0,   bottle:0xffc2d4, bop:1,  label:'#d6416f', v:.9},
   {id:'yogurt', name:'ヨーグルト',    color:0xf5f0e6, op:.98, fizz:0, foam:0,   bottle:0xf4f1ea, bop:1,  label:'#d68a1a', v:.85},
-  {id:'cocoa',  name:'ココア',        color:0x4a2a1a, op:.98, fizz:0, foam:.06, bottle:0x4a2a1a, bop:1,  label:'#8a4a2a', v:.9},
+  {id:'cocoa',  name:'ココア', fc:0xb98a66,        color:0x4a2a1a, op:.98, fizz:0, foam:.06, bottle:0x4a2a1a, bop:1,  label:'#8a4a2a', v:.9},
   {id:'coffee', name:'コーヒー',      color:0x3a2010, op:.98, fizz:0, foam:0,   bottle:0x2c1a0e, bop:1,  label:'#8a5a2b', v:1},
   {id:'tea',    name:'紅茶',          color:0xb24418, op:.82, fizz:0, foam:0,   bottle:0xb24418, bop:.8, label:'#8e2d0a', v:1},
   {id:'oolong', name:'ウーロン茶',    color:0x8a4b1a, op:.85, fizz:0, foam:0,   bottle:0x8a4b1a, bop:.8, label:'#5a2d0a', v:1},
   {id:'green',  name:'緑茶',          color:0x9bbd5a, op:.86, fizz:0, foam:0,   bottle:0x6f9a3a, bop:.8, label:'#3f6a17', v:1},
-  {id:'matcha', name:'抹茶',          color:0x86ab4a, op:.96, fizz:0, foam:.06, bottle:0x5f8a2c, bop:1,  label:'#3f6a17', v:.92},
+  {id:'matcha', name:'抹茶', fc:0xc4d89a,          color:0x86ab4a, op:.96, fizz:0, foam:.06, bottle:0x5f8a2c, bop:1,  label:'#3f6a17', v:.92},
   {id:'tomato', name:'トマト',        color:0xd5291b, op:.95, fizz:0, foam:0,   bottle:0xa81d12, bop:1,  label:'#8f1409', v:.92},
   {id:'redwine',name:'赤ワイン',      color:0x5a0f22, op:.93, fizz:0, foam:0,   bottle:0x2a3a22, bop:1,  label:'#7a1a2a', v:1},
   {id:'beer',   name:'ビール',        color:0xeaa51a, op:.88, fizz:1, foam:.24, bottle:0x6b3d0b, bop:.95,label:'#caa21d', v:1}
@@ -205,7 +268,10 @@ var DRINKS = [
 var TOPPINGS = [
   {id:'ice',name:'氷'},{id:'lemon',name:'レモン'},{id:'lime',name:'ライム'},{id:'orange',name:'オレンジ'},
   {id:'straw',name:'ストロー'},{id:'cherry',name:'チェリー'},{id:'strawberry',name:'いちご'},
-  {id:'mint',name:'ミント'},{id:'umbrella',name:'傘'},{id:'whip',name:'クリーム'}
+  {id:'mint',name:'ミント'},{id:'umbrella',name:'傘'},{id:'whip',name:'クリーム'},
+  {id:'icecream',name:'アイス'},{id:'boba',name:'タピオカ'},{id:'jelly',name:'ゼリー'},{id:'blueberry',name:'ブルーベリー'},
+  {id:'kiwi',name:'キウイ'},{id:'marshmallow',name:'マシュマロ'},{id:'cookie',name:'クッキー'},{id:'choco',name:'チョコスプレー'},
+  {id:'cinnamon',name:'シナモン'},{id:'flower',name:'お花'},{id:'salt',name:'ふちソルト'}
 ];
 
 function lin(a,b,n){var o=[];for(var i=0;i<=n;i++){var t=i/n;o.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]);}return o;}
@@ -239,7 +305,7 @@ function rAt(pts,y){if(y<=pts[0][1])return pts[0][0];for(var i=1;i<pts.length;i+
 CONTS.forEach(function(c){c.rim=c.inner[c.inner.length-1][1];c.y0=c.inner[0][1];c.rimR=c.inner[c.inner.length-1][0];
   var n=240,V=[0],h=c.rim-c.y0;c.vt=[];
   for(var i=0;i<=n;i++){var y=c.y0+h*i/n;c.vt.push(y);if(i>0){var r1=rAt(c.inner,c.vt[i-1]),r2=rAt(c.inner,y);V.push(V[i-1]+Math.PI*(r1*r1+r2*r2)/2*(h/n));}}
-  c.V=V;c.Vrim=V[n];c.scale=c.cap/c.Vrim;c.flow=Math.max(25,Math.min(150,c.cap/3.2));});
+  c.V=V;c.Vrim=V[n];c.scale=c.cap/c.Vrim;c.flow=c.cap/4;});
 function volAt(c,y){var h=c.rim-c.y0,f=(y-c.y0)/h*(c.V.length-1);if(f<=0)return 0;if(f>=c.V.length-1)return c.Vrim;var i=Math.floor(f),t=f-i;return c.V[i]+(c.V[i+1]-c.V[i])*t;}
 function yAtVol(c,v){if(v<=0)return c.y0;if(v>=c.Vrim)return c.rim;var lo=0,hi=c.V.length-1;while(hi-lo>1){var m=(lo+hi)>>1;if(c.V[m]<=v)lo=m;else hi=m;}var t=(v-c.V[lo])/((c.V[hi]-c.V[lo])||1);return c.vt[lo]+(c.vt[hi]-c.vt[lo])*t;}
 function byId(a,id){return a.filter(function(x){return x.id===id})[0];}
@@ -269,8 +335,8 @@ var Snd={ctx:null,bufs:{},master:null,on:true,ready:false,pTimer:0,fTimer:0,pour
     s.buffer=b;s.playbackRate.value=rate;f.type='lowpass';f.frequency.value=this.visc<.97?5200:14000;
     var d=len/rate,fi=new Float32Array(16),fo=new Float32Array(16);
     for(var i=0;i<16;i++){var q=i/15;fi[i]=Math.sin(q*Math.PI/2);fo[i]=Math.cos(q*Math.PI/2);}
-    var fade=.42/rate;g.gain.setValueAtTime(0,t0);g.gain.setValueCurveAtTime(fi,t0,fade);
-    g.gain.setValueAtTime(1,t0+fade);g.gain.setValueCurveAtTime(fo,t0+d-fade,fade);
+    var fade=.42/rate;g.gain.value=0;g.gain.setValueCurveAtTime(fi,t0,fade);
+    g.gain.setValueCurveAtTime(fo,Math.max(t0+fade+.01,t0+d-fade),fade);
     s.connect(f);f.connect(g);g.connect(this.master);s.start(t0,off,len+.02);s.stop(t0+d+.05);
   },
   startPour:function(){if(!this.ctx||this.pTimer)return;var self=this;this.pourWin();this.pTimer=setInterval(function(){self.pourWin();},640);},
@@ -409,15 +475,15 @@ function rebuildLiquid(G){
     var d=L.drink,m=new THREE.Mesh(layerGeom(c,L.y0,L.y1),new THREE.MeshStandardMaterial({color:d.color,transparent:d.op<.99,opacity:d.op,roughness:d.op>.9?.12:.06,metalness:0,side:THREE.DoubleSide,depthWrite:d.op>=.9,envMapIntensity:1.3}));
     m.renderOrder=1;G.liquid.add(m);G.meshes.push(m);});
   var f=foamThk(G);
-  if(f>.01){var L=G.layers[G.layers.length-1],m=new THREE.Mesh(layerGeom(c,L.y1,L.y1+f,.99),new THREE.MeshStandardMaterial({color:0xfff7e2,roughness:.95,side:THREE.DoubleSide}));m.renderOrder=1;G.liquid.add(m);G.meshes.push(m);}
+  if(f>.01){var L=G.layers[G.layers.length-1],m=new THREE.Mesh(layerGeom(c,L.y1,L.y1+f,.99),new THREE.MeshStandardMaterial({color:L.drink.fc||0xfff7e2,roughness:.95,side:THREE.DoubleSide}));m.renderOrder=1;G.liquid.add(m);G.meshes.push(m);}
 }
-function glassPct(G){return Math.min(1,volAt(G.cont,G.layers.length?G.layers[G.layers.length-1].y1:G.cont.y0)/G.cont.Vrim);}
-function glassML(G){return Math.round(volAt(G.cont,G.layers.length?G.layers[G.layers.length-1].y1:G.cont.y0)*G.cont.scale);}
+function glassPct(G){return Math.min(1,volAt(G.cont,liquidTop(G))/G.cont.Vrim);} /* 泡も含めた量。どの容器も100%=ふち */
+function glassML(G){return Math.round(volAt(G.cont,liquidTop(G))*G.cont.scale);}
 function addML(G,drink,ml){
   var c=G.cont,last=G.layers[G.layers.length-1],top=last?last.y1:c.y0;
   if(!last||last.drink.id!==drink.id){last={drink:drink,y0:top,y1:top};G.layers.push(last);}
   G.V=volAt(c,last.y1)+ml/c.scale;var y=yAtVol(c,G.V);last.y1=y;var f=foamThk(G);
-  if(y+f>c.rim){var ny=Math.max(last.y0,c.rim-f),over=G.V-volAt(c,ny);G.spilled+=Math.max(0,over)*c.scale;G.overflow=true;last.y1=ny;G.V=volAt(c,ny);}
+  if(y+f>c.rim){var kf=(last.drink.foam||0)*2.2,ny=(c.rim+kf*last.y0)/(1+kf);if(kf*(ny-last.y0)>.5)ny=c.rim-.5;ny=Math.max(last.y0,ny);var over=G.V-volAt(c,ny);G.spilled+=Math.max(0,over)*c.scale;G.overflow=true;last.y1=ny;G.V=volAt(c,ny);}
   rebuildLiquid(G);
 }
 function emptyGlass(G){G.layers=[];G.V=0;G.spilled=0;G.overflow=false;G.warned=false;rebuildLiquid(G);}
@@ -452,9 +518,40 @@ function applyToppings(G){
     ug.position.set(.45,c.rim-.8,-.15);ug.rotation.z=-.3;G.o_umbrella=ug;g.add(ug);}
   if(T.whip){var wp=[];for(var t=0;t<=1.0001;t+=.04){wp.push(new THREE.Vector2(Math.max(.001,(1-t)*(1+.14*Math.sin(t*16))*.95),t*.62));}
     var wm=new THREE.Mesh(new THREE.LatheGeometry(wp,28),new THREE.MeshStandardMaterial({color:0xfffaf0,roughness:.75}));wm.castShadow=false;G.o_whip=wm;g.add(wm);}
+  moreToppings(G);
+}
+function std(col,o){return new THREE.MeshStandardMaterial(Object.assign({color:col,roughness:.45},o||{}));}
+function mesh(geo,mat,x,y,z,p){var m=new THREE.Mesh(geo,mat);m.position.set(x||0,y||0,z||0);if(p)p.add(m);return m;}
+var kiwiTex=(function(){var c=cv(256,256),x=c.getContext('2d');x.fillStyle='#7a5a2a';x.beginPath();x.arc(128,128,126,0,7);x.fill();x.fillStyle='#8cc63f';x.beginPath();x.arc(128,128,116,0,7);x.fill();
+  x.fillStyle='#f2f5d0';x.beginPath();x.arc(128,128,34,0,7);x.fill();x.fillStyle='#1d1a10';for(var i=0;i<22;i++){var a=i/22*6.283;x.beginPath();x.ellipse(128+Math.cos(a)*56,128+Math.sin(a)*56,8,4,a,0,7);x.fill();}return new THREE.CanvasTexture(c);})();
+var cookieTex=(function(){var c=cv(128,128),x=c.getContext('2d');x.fillStyle='#c98d48';x.fillRect(0,0,128,128);x.fillStyle='#4a2a14';[[30,34],[70,26],[94,62],[52,66],[34,96],[78,98],[64,46]].forEach(function(p){x.beginPath();x.arc(p[0],p[1],8,0,7);x.fill();});return new THREE.CanvasTexture(c);})();
+function moreToppings(G){
+  var c=G.cont,g=G.group,T=G.tops,sc=Math.min(1,Math.max(.55,c.rimR));
+  function floater(key,off){var f=new THREE.Group();f.userData.float=off;f.scale.setScalar(sc);G['o_'+key]=f;g.add(f);return f;}
+  function inside(key,n,make){var f=new THREE.Group();G['o_'+key]=f;g.add(f);var y=c.y0+.13,i=0,guard=0;
+    while(i<n&&y<c.rim-.3&&guard++<40){var r=rAt(c.inner,y)-.14;if(r>.04){var per=Math.max(1,Math.min(7,Math.floor(r*8)));for(var j=0;j<per&&i<n;j++,i++){var a=j/per*6.283+y*5,d=per===1?0:r*(.55+.45*((j*3)%2));var m=make(i);m.position.set(Math.cos(a)*d,y,Math.sin(a)*d);m.renderOrder=2;f.add(m);}}y+=.19;}}
+  if(T.icecream){var f=floater('icecream',.18);var sm=std(0xfff0c2,{roughness:.85});mesh(new THREE.SphereGeometry(.55,28,20),sm,0,0,0,f);
+    for(var i=0;i<14;i++){var a=i/14*6.283;mesh(new THREE.SphereGeometry(.14,12,10),sm,Math.cos(a)*.47,-.22,Math.sin(a)*.47,f);}}
+  if(T.boba){var bm=std(0x1c0d08,{roughness:.15,envMapIntensity:1.6});inside('boba',26,function(){return new THREE.Mesh(new THREE.SphereGeometry(.11,14,10),bm);});}
+  if(T.jelly){var cols=[0xff5a7a,0x55d66a,0xffc93c,0x5ab4ff];inside('jelly',16,function(i){var m=new THREE.Mesh(new THREE.BoxGeometry(.23,.23,.23),std(cols[i%4],{transparent:true,opacity:.85,roughness:.1}));m.rotation.set(i,i*1.7,i*.6);return m;});}
+  if(T.blueberry){var f2=floater('blueberry',.05),um=std(0x2e3f86,{roughness:.35});[[.28,0],[.02,.3],[-.25,.1],[.1,-.25],[.34,.3]].forEach(function(p,i){mesh(new THREE.SphereGeometry(.13,16,12),um,p[0],(i%2)*.05,p[1],f2);});}
+  if(T.marshmallow){var f3=floater('marshmallow',.08);[[.3,.1,0xffffff],[-.25,.25,0xffc2d4],[-.05,-.3,0xffffff],[.05,.05,0xffc2d4]].forEach(function(p,i){var m=mesh(new THREE.CylinderGeometry(.17,.17,.22,18),std(p[2],{roughness:.9}),p[0],i===3?.14:0,p[1],f3);m.rotation.set(i*.5,i,i*.35);});}
+  if(T.choco){var f4=floater('choco',.04),cc=[0x5a2d14,0xff6f9c,0xffd23f,0x5ad1ff,0x7ddc6a],geo=new THREE.BoxGeometry(.13,.035,.035),ms=cc.map(function(v){return std(v)});
+    for(var k=0;k<46;k++){var a4=k*2.4,d4=Math.sqrt((k+.5)/46)*.72;var m4=mesh(geo,ms[k%5],Math.cos(a4)*d4,(k%3)*.02,Math.sin(a4)*d4,f4);m4.rotation.y=k*1.3;}}
+  if(T.flower){var f5=floater('flower',.06),pm5=std(0xff86b6,{roughness:.6});for(var p5=0;p5<5;p5++){var a5=p5/5*6.283,m5=mesh(new THREE.SphereGeometry(.2,14,10),pm5,Math.cos(a5)*.2-.1,0,Math.sin(a5)*.2+.2,f5);m5.scale.set(1,.2,.7);m5.rotation.y=-a5;}mesh(new THREE.SphereGeometry(.1,14,10),std(0xffd23f),-.1,.05,.2,f5);}
+  if(T.kiwi){var kg=new THREE.Group(),kw=mesh(new THREE.CylinderGeometry(.55,.55,.08,40),[std(0x7a5a2a),std(0xffffff,{map:kiwiTex}),std(0xffffff,{map:kiwiTex})],0,0,0,kg);kw.rotation.x=Math.PI/2;
+    kg.position.set(c.rimR*.55,c.rim-.02,c.rimR*.83);kg.rotation.y=-.6;kg.scale.setScalar(sc);G.o_kiwi=kg;g.add(kg);}
+  if(T.cookie){var og=new THREE.Group(),cw=mesh(new THREE.CylinderGeometry(.55,.55,.14,32),[std(0xb57a38,{roughness:.8}),std(0xffffff,{map:cookieTex,roughness:.8}),std(0xffffff,{map:cookieTex,roughness:.8})],0,0,0,og);cw.rotation.x=Math.PI/2;
+    og.position.set(c.rimR*.55,c.rim+.1,-c.rimR*.83);og.rotation.y=.6;og.scale.setScalar(sc);G.o_cookie=og;g.add(og);}
+  if(T.cinnamon){var ng=new THREE.Group(),L=c.rim-c.y0+.9,nm=std(0x8a4a1e,{roughness:.85,side:THREE.DoubleSide});mesh(new THREE.CylinderGeometry(.09,.09,L,14,1,true),nm,0,L/2,0,ng);mesh(new THREE.CylinderGeometry(.05,.05,L,10,1,true),nm,.01,L/2,0,ng);
+    ng.position.set(.05,c.y0+.06,.2);ng.rotation.z=.17;G.o_cinnamon=ng;g.add(ng);}
+  if(T.salt){var rg=new THREE.Group(),sm2=std(0xffffff,{roughness:.95,emissive:0x333333});var tr=mesh(new THREE.TorusGeometry(c.rimR+.045,.055,10,64),sm2,0,0,0,rg);tr.rotation.x=Math.PI/2;
+    var bit=new THREE.BoxGeometry(.05,.05,.05);for(var q=0;q<90;q++){var aq=q/90*6.283,m6=mesh(bit,sm2,Math.cos(aq)*(c.rimR+.05+((q*7)%5-2)*.012),((q*11)%7-3)*.018,Math.sin(aq)*(c.rimR+.05+((q*7)%5-2)*.012),rg);m6.rotation.set(q,q*2,q*3);}
+    rg.position.y=c.rim;G.o_salt=rg;g.add(rg);}
 }
 function updateGlass(G,dt,pouring){
   G.t+=dt;var c=G.cont,top=liquidTop(G),t=G.t;
+  for(var key in G){var fo=G[key];if(key.indexOf('o_')===0&&fo&&fo.userData.float!==undefined)fo.position.y=Math.max(c.y0+.2,Math.min(top+fo.userData.float,c.rim+.12))+Math.sin(t*1.5)*.012;}
   G.iceMeshes.forEach(function(m){var d=m.userData,wl=top-.28,y=Math.max(d.base,Math.min(wl+Math.sin(t*1.3+d.ph)*.03,c.rim-.3)),rr=Math.min(d.rr,Math.max(0,rAt(c.inner,y)-.38)),an=d.a+Math.sin(t*.4+d.ph)*.15;
     m.position.set(Math.cos(an)*rr,y,Math.sin(an)*rr);m.rotation.x+=dt*.1;m.rotation.y+=dt*.12;});
   if(G.o_cherry){var cy=Math.max(c.y0+.25,Math.min(top+.02+Math.sin(t*1.4)*.02,c.rim+.05));G.o_cherry.position.set(-Math.min(.45,rAt(c.inner,cy)*.45),cy,.1);}
@@ -517,7 +614,7 @@ var heartTex=(function(){var c=cv(64,64),x=c.getContext('2d');x.fillStyle='#ff6f
 function makeSpec(seat){
   var c=pick(CONTS),d1=pick(DRINKS),ds=[d1];
   if(Math.random()<.3)ds.push(pick(DRINKS.filter(function(d){return d.id!==d1.id})));
-  var tops=[];TOPPINGS.forEach(function(t){if(t.id==='ice'&&c.noIce)return;if(Math.random()<.2&&tops.length<2)tops.push(t.id);});
+  var tops=[],pool=TOPPINGS.filter(function(t){return !(t.id==='ice'&&c.noIce)}).map(function(t){return t.id}),nt=Math.floor(Math.random()*3);while(tops.length<nt)tops.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
   var used=cust.wait.concat(cust.leaving).map(function(c){return c.who});return {who:pick(WHO.filter(function(w){return used.indexOf(w)<0})),cont:c.id,drinks:ds.map(function(d){return d.id}),tops:tops,seat:seat,mood:'wait',tries:0,wrongGlass:null,
     look:{skin:pick(SKIN),hair:pick(HAIRC),cloth:pick(CLOTH),style:Math.floor(Math.random()*4),glasses:Math.random()<.3}};
 }
@@ -664,7 +761,18 @@ function topSVG(id){
     strawberry:'<path d="M17 30C6 24 6 12 17 12c11 0 11 12 0 18z" fill="#d01c34"/><path d="M10 12l7-5 7 5z" fill="#3f9a3a"/><circle cx="13" cy="18" r="1" fill="#ffe9a0"/><circle cx="20" cy="21" r="1" fill="#ffe9a0"/><circle cx="16" cy="25" r="1" fill="#ffe9a0"/>',
     mint:'<path d="M17 32V14" stroke="#2f7a3a" stroke-width="2"/><ellipse cx="11" cy="12" rx="7" ry="4" fill="#2f9a4a" transform="rotate(-30 11 12)"/><ellipse cx="23" cy="11" rx="7" ry="4" fill="#3fae5a" transform="rotate(30 23 11)"/><ellipse cx="17" cy="6" rx="4" ry="6" fill="#2f9a4a"/>',
     umbrella:'<path d="M17 6c-9 0-13 8-13 10h26c0-2-4-10-13-10z" fill="#ff5d8f"/><path d="M17 6v10M10 8l-2 8M24 8l2 8" stroke="#fff" stroke-width="1.5"/><path d="M17 16v14" stroke="#ddd" stroke-width="2"/>',
-    whip:'<path d="M6 28c0-6 5-8 5-12 0-5 5-6 6-10 1 4 6 5 6 10 0 4 5 6 5 12z" fill="#fffaf0" stroke="#e8dcc0" stroke-width="1.5"/>'}[id];
+    whip:'<path d="M6 28c0-6 5-8 5-12 0-5 5-6 6-10 1 4 6 5 6 10 0 4 5 6 5 12z" fill="#fffaf0" stroke="#e8dcc0" stroke-width="1.5"/>',
+    icecream:'<circle cx="17" cy="14" r="10" fill="#fff0c2"/><path d="M7 17c2 4 4-1 6 2s4 0 6 1 5-3 8-2" stroke="#e8d28a" stroke-width="2" fill="none"/><path d="M10 21l7 11 7-11z" fill="#c98d48"/>',
+    boba:'<g fill="#3a1c10" stroke="#a57a5a"><circle cx="10" cy="24" r="5"/><circle cx="21" cy="26" r="5"/><circle cx="25" cy="16" r="5"/><circle cx="14" cy="13" r="5"/></g>',
+    jelly:'<rect x="5" y="15" width="12" height="12" rx="3" fill="#ff5a7a"/><rect x="18" y="18" width="11" height="11" rx="3" fill="#55d66a"/><rect x="13" y="5" width="11" height="11" rx="3" fill="#ffc93c"/>',
+    blueberry:'<g fill="#3c51a8" stroke="#8fa0e0"><circle cx="11" cy="21" r="7"/><circle cx="23" cy="23" r="7"/><circle cx="18" cy="11" r="7"/></g>',
+    kiwi:'<circle cx="17" cy="17" r="14" fill="#8cc63f" stroke="#7a5a2a" stroke-width="2"/><circle cx="17" cy="17" r="4" fill="#f2f5d0"/><g fill="#1d1a10"><circle cx="17" cy="9" r="1.3"/><circle cx="17" cy="25" r="1.3"/><circle cx="9" cy="17" r="1.3"/><circle cx="25" cy="17" r="1.3"/><circle cx="11" cy="11" r="1.3"/><circle cx="23" cy="23" r="1.3"/><circle cx="23" cy="11" r="1.3"/><circle cx="11" cy="23" r="1.3"/></g>',
+    marshmallow:'<rect x="5" y="14" width="13" height="14" rx="5" fill="#fff"/><rect x="17" y="8" width="13" height="14" rx="5" fill="#ffc2d4"/>',
+    cookie:'<circle cx="17" cy="17" r="13" fill="#c98d48"/><g fill="#4a2a14"><circle cx="12" cy="13" r="2.4"/><circle cx="22" cy="12" r="2.4"/><circle cx="20" cy="22" r="2.4"/><circle cx="11" cy="22" r="2.4"/></g>',
+    choco:'<g stroke-width="3" stroke-linecap="round"><path d="M7 10l5 3" stroke="#ff6f9c"/><path d="M19 7l1 6" stroke="#ffd23f"/><path d="M26 16l-5 3" stroke="#5ad1ff"/><path d="M9 21l5-2" stroke="#7ddc6a"/><path d="M17 26l6 1" stroke="#c8804a"/></g>',
+    cinnamon:'<path d="M9 30L23 5" stroke="#8a4a1e" stroke-width="7" stroke-linecap="round"/><path d="M11 28L23 7" stroke="#c07a42" stroke-width="2"/>',
+    flower:'<g fill="#ff86b6"><circle cx="17" cy="9" r="6"/><circle cx="25" cy="15" r="6"/><circle cx="22" cy="25" r="6"/><circle cx="12" cy="25" r="6"/><circle cx="9" cy="15" r="6"/></g><circle cx="17" cy="18" r="5" fill="#ffd23f"/>',
+    salt:'<path d="M7 12h20l-4 18H11z" fill="none" stroke="#9fd3e2" stroke-width="2"/><g fill="#fff"><circle cx="7" cy="11" r="2.4"/><circle cx="12" cy="10" r="2.4"/><circle cx="17" cy="11" r="2.4"/><circle cx="22" cy="10" r="2.4"/><circle cx="27" cy="11" r="2.4"/></g>'}[id];
   return '<svg viewBox="0 0 34 34" aria-hidden="true">'+s+'</svg>';
 }
 function buildLists(){
@@ -702,7 +810,7 @@ function setPouring(v){if(v===state.pouring)return;state.pouring=v;$('#btnPour')
 var bp=$('#btnPour');
 bp.addEventListener('pointerdown',function(e){e.preventDefault();bp.setPointerCapture(e.pointerId);setPouring(true);});
 ['pointerup','pointercancel','lostpointercapture'].forEach(function(ev){bp.addEventListener(ev,function(){setPouring(false)});});
-window.addEventListener('keydown',function(e){if(e.code==='Space'&&!e.repeat){e.preventDefault();setPouring(true);}});
+window.addEventListener('keydown',function(e){if(!$('#modal').hidden){if(e.key==='Escape')closeModal();return;}if(e.code==='Space'&&!e.repeat){e.preventDefault();setPouring(true);}});
 window.addEventListener('keyup',function(e){if(e.code==='Space')setPouring(false);});
 window.addEventListener('blur',function(){setPouring(false)});
 $('#btnClear').onclick=function(){var G=state.glass;if(!G.layers.length||G.drain)return;setPouring(false);Snd.init();
@@ -710,11 +818,36 @@ $('#btnClear').onclick=function(){var G=state.glass;if(!G.layers.length||G.drain
 $('#btnOrder').onclick=function(){order();};
 $('#btnRemake').onclick=function(){remake(cust.sel);};
 
+/* ============ 遊び方・更新情報・要望・X投稿 ============ */
+var SITE_URL='https://asashia-collab.github.io/chushigu-bar-site2/';
+var TITLES={help:'遊び方',news:'更新情報',req:'要望を送る'},opener=null;
+function openModal(k,from){setPouring(false);opener=from;Object.keys(TITLES).forEach(function(n){$('#m-'+n).hidden=n!==k});$('#m-title').textContent=TITLES[k];$('#modal').hidden=false;$('#m-close').focus();}
+function closeModal(){$('#modal').hidden=true;if(opener)opener.focus();}
+document.querySelectorAll('[data-modal]').forEach(function(b){b.onclick=function(){openModal(b.dataset.modal,b)}});
+$('#m-close').onclick=closeModal;$('#modal').onclick=function(e){if(e.target.id==='modal')closeModal();};
+function updateShare(){
+  var n=state.orders.filter(function(o){return o.stars===3}).length,st=state.orders.reduce(function(a,o){return a+o.stars},0);
+  var t=state.orders.length?'3Dドリンクゲーム「注ぐだけバー」で'+state.orders.length+'杯出して、ばっちり'+n+'杯！（★'+st+'）':'3Dドリンクゲーム「注ぐだけバー」で遊んでいます！';
+  $('#btnX').href='https://x.com/intent/post?text='+encodeURIComponent(t+' #注ぐだけバー')+'&url='+encodeURIComponent(SITE_URL);
+}
+var TO=['odakyuu8551','gmail.com'].join('@');
+$('#req-form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var msg=$('#req-msg').value.trim(),name=$('#req-name').value.trim()||'（名前なし）',out=$('#req-result'),btn=$('#req-send');
+  if(!msg){out.textContent='ご要望を書いてから送ってください。';return;}
+  if($('#req-hp').value)return;
+  btn.disabled=true;out.textContent='送っています…';$('#req-fallback').hidden=true;
+  function fail(){btn.disabled=false;out.textContent='ここからは送れませんでした。下のリンクか、'+TO+' 宛てのメールで送ってください。';
+    $('#req-mail').href='mailto:'+TO+'?subject='+encodeURIComponent('【注ぐだけバー】ご要望')+'&body='+encodeURIComponent(msg+'\n\n'+name);$('#req-fallback').hidden=false;}
+  fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:name,message:msg,_subject:'【注ぐだけバー】ご要望',_template:'table'})})
+    .then(function(r){return r.json()}).then(function(j){if(String(j.success)!=='true')return fail();btn.disabled=false;$('#req-msg').value='';out.textContent='送りました。ありがとうございます！';}).catch(fail);
+});
+
 /* ============ 注文・提供 ============ */
 function startVanish(G,s0){G.group.userData.vanish={t:0,top:liquidTop(G),s0:s0||1};state.vanishing.push(G);}
 function order(){
   var G=state.glass;Snd.init();
-  if(G.drain||glassML(G)<20){toast('まだ何も入っていません');return;}
+  if(G.drain||glassPct(G)<.1){toast('まだ何も入っていません');return;}
   var cu=cust.sel;if(!cu){toast('お客さんを待っています');return;}
   if(cu.mood==='angry'){toast(cu.who+'さんは怒っています。「作り直す」を押してください',true);return;}
   setPouring(false);
@@ -765,7 +898,7 @@ function renderOrders(){
   var ul=$('#list-orders');ul.innerHTML='';
   state.orders.forEach(function(o){var li=document.createElement('li');
     li.innerHTML='<span class="no">#'+o.no+'</span><span class="t">'+o.who+'さん：'+o.cont+'・'+o.names+'</span><span class="st">'+'★'.repeat(o.stars)+'☆'.repeat(3-o.stars)+'</span><span class="m">'+o.ml+'ml（'+o.pct+'%） '+o.msg+(o.tries?' ／作り直し'+o.tries+'回':'')+'</span>';ul.appendChild(li);});
-  $('#orders-empty').hidden=state.orders.length>0;
+  $('#orders-empty').hidden=state.orders.length>0;updateShare();
 }
 function updateReq(){
   var o=cust.sel,ang=!!(o&&o.mood==='angry');$('#btnOrder').hidden=ang;$('#btnRemake').hidden=!ang;
@@ -778,7 +911,7 @@ function frame(){
   requestAnimationFrame(frame);
   var dt=Math.min(.05,clock.getDelta()),G=state.glass,c=state.cont;
   cam.az+=(cam.tAz-cam.az)*Math.min(1,dt*8);cam.el+=(cam.tEl-cam.el)*Math.min(1,dt*8);cam.dist+=(cam.tDist-cam.dist)*Math.min(1,dt*8);
-  var tY=Math.max(2.5,c.rim*.42+.9);cam.target.y+=(tY-cam.target.y)*Math.min(1,dt*3);
+  var tY=Math.max(2.5,c.rim*.42+.9)+(camera.aspect<1.1?.7:0);cam.target.y+=(tY-cam.target.y)*Math.min(1,dt*3);
   camera.position.set(cam.target.x+Math.sin(cam.az)*Math.cos(cam.el)*cam.dist,cam.target.y+Math.sin(cam.el)*cam.dist,cam.target.z+Math.cos(cam.az)*Math.cos(cam.el)*cam.dist);camera.lookAt(cam.target);
   state.pourK+=((state.pouring?1:0)-state.pourK)*Math.min(1,dt*(state.pouring?4.2:5));
   var k=state.pourK,e=k*k*(3-2*k),parkX=cam.baseDist>17?3.0:3.5,pourX=.25,pourY=c.rim+.95,parkY=bottle.L;
@@ -822,7 +955,7 @@ function updateGauge(){
   var col=G.layers.length?G.layers[G.layers.length-1].drink.color:0x6fd6ec;$('#g-fill').style.background=col<0x333333?'#8a5a3a':hex(col);
   $('#g-name').textContent=G.layers.length?gnames(G).join(' + '):'空の'+c.name;
   $('#g-cont').textContent=c.name+' '+c.cap+'ml';$('#g-state').textContent=st;$('#g-state').className=cls;
-  $('#btnOrder').disabled=ml<20;$('#btnClear').disabled=ml<1;
+  $('#btnOrder').disabled=pct<.1;$('#btnClear').disabled=ml<1;
 }
 
 buildLists();layout();
