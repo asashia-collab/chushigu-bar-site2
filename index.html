@@ -163,6 +163,11 @@ a.pill-btn{text-decoration:none;display:inline-block}
 .ck.ok{background:#173329}.ck.ok i{color:#6ee7a8;font-weight:700}
 .hotmark{font-size:10px;line-height:1;color:#ffb08f;border:1px solid #a65a3c;border-radius:6px;padding:2px 4px}
 .dev{font-size:12px;color:var(--amber)}
+.pill-btn.icon{width:40px;height:40px;padding:0;display:grid;place-items:center;font-size:19px;line-height:1;flex:none}
+.pill-btn.icon svg{width:21px;height:21px;display:block}
+#snd[aria-pressed="true"] .off,#snd[aria-pressed="false"] .on{display:none}
+.chip .drink-ico{width:34px;height:52px}
+@media (max-width:760px){#hud-top .pill-btn.icon{width:36px;height:36px;padding:0;font-size:17px}.pill-btn.icon svg{width:19px;height:19px}#hud-top h1 small{display:none}.hud-btns{gap:6px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
@@ -172,13 +177,14 @@ a.pill-btn{text-decoration:none;display:inline-block}
   <main id="stage">
     <canvas id="gl" aria-label="3Dのバーカウンター。ドラッグで視点を回せます。お客さんをタップで注文を選べます"></canvas>
     <div class="hud" id="hud-top">
-      <h1>注ぐだけバー<small><span class="dev">開発：朝シア・うーたん</span><span class="hint">　ドラッグで視点 / タップで選択</span></small></h1>
+      <h1>注ぐだけバー<small><span class="hint">ドラッグで視点 / タップで選択</span></small></h1>
       <div class="hud-btns">
-        <button class="pill-btn" data-modal="help">遊び方</button>
-        <button class="pill-btn" data-modal="news">更新情報</button>
-        <button class="pill-btn" data-modal="req">要望を送る</button>
-        <a class="pill-btn" id="btnX" target="_blank" rel="noopener" href="https://x.com/intent/post">Xに投稿</a>
-        <button class="pill-btn" id="snd" aria-pressed="true">音 ON</button>
+        <button class="pill-btn icon" data-modal="help" aria-label="遊び方" title="遊び方"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8.5a3.2 3.2 0 1 1 4.6 2.9c-1 .5-1.6 1.2-1.6 2.3v.5"/><path d="M12 18.5v.01"/></svg></button>
+        <button class="pill-btn icon" data-modal="news" aria-label="更新情報" title="更新情報"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 21h4"/></svg></button>
+        <button class="pill-btn icon" data-modal="req" aria-label="要望を送る" title="要望を送る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M4 7.5l8 6 8-6"/></svg></button>
+        <a class="pill-btn icon" id="btnX" target="_blank" rel="noopener" href="https://x.com/intent/post" aria-label="Xに投稿" title="Xに投稿">𝕏</a>
+        <button class="pill-btn icon" data-modal="dev" aria-label="開発者" title="開発者"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5"/></svg></button>
+        <button class="pill-btn icon" id="snd" aria-pressed="true" aria-label="音" title="音のオン・オフ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
       </div>
     </div>
     <div id="toast" role="status" aria-live="polite"></div>
@@ -236,15 +242,20 @@ a.pill-btn{text-decoration:none;display:inline-block}
       <h3>まちがえたら</h3>
       <ul><li>お客さんが怒ります。「作り直す」を押すと、もう一度作れます。</li><li>入れすぎたら「空にする」でやり直せます。</li></ul>
       <h3>画面の操作</h3>
-      <ul><li>ドラッグで視点を回します。ホイールでズームします。</li><li>「Xに投稿」で、今の成績をポストできます。投稿前にXの画面で内容を直せます。</li></ul>
-      <h3>開発者</h3><p>朝シア・うーたん</p>
+      <ul><li>ドラッグで視点を回します。ホイールでズームします。</li><li>「𝕏」ボタンで、今の成績をポストできます。投稿前にXの画面で内容を直せます。</li></ul>
+      <h3>画面上の記号</h3><ul><li>？＝遊び方／ベル＝更新情報／封筒＝要望を送る</li><li>𝕏＝Xに投稿／&lt;&gt;＝開発者／スピーカー＝音のオン・オフ</li></ul>
     </div>
     <div id="m-news" hidden>
+      <h3>2026年12月25日</h3><ul><li>画面上のボタンを記号に変えました。</li><li>グラスの隣のボトルと、中身の一覧の絵をリアルにしました。</li></ul>
       <h3>2026年12月24日</h3><ul><li>飲み物の質感を改良しました（果肉、泡、水面、水滴）。</li><li>しゅわしゅわの音は、炭酸の飲み物のときだけ鳴るようにしました。</li><li>ホットとアイスを選べるようになりました。ホットは湯気が出ます。</li><li>お客さんが飲み物を飲むようになりました。ホットは「あっつ！」となります。</li><li>画面を見やすくし、注文のチェック表示を追加しました。</li><li>開発者の記載を追加しました。</li></ul>
       <h3>2026年12月22日</h3><ul><li>すべての容器で「ちょうどいい」の判定と注ぐ時間をそろえました（泡も量に入ります）。</li><li>飾りを11種類追加しました（全21種類）。</li><li>遊び方、更新情報、要望フォーム、Xへの投稿を追加しました。</li></ul>
       <h3>2026年12月21日</h3><ul><li>容器・中身・飾りを追加し、質感を改良しました。</li><li>お客さんが3Dで登場し、まちがえると怒るようになりました。</li><li>作り直しボタンを追加し、注ぐ音を本物の録音にしました。</li></ul>
       <h3>2026年12月19日</h3><ul><li>お客さんの注文と、正解・まちがいの効果音を追加しました。</li></ul>
       <h3>2026年12月18日</h3><ul><li>「注ぐだけバー」ができました。</li></ul>
+    </div>
+    <div id="m-dev" hidden>
+      <p>「注ぐだけバー」の開発者</p>
+      <p style="font-size:20px;font-weight:700;color:var(--amber)">朝シア・うーたん</p>
     </div>
     <div id="m-req" hidden>
       <p>欲しい機能や、追加してほしいものを書いてください。</p>
@@ -658,20 +669,63 @@ function updateGlass(G,dt,pouring){
 }
 
 /* ============ ボトルと水流 ============ */
-var bottle={g:new THREE.Group(),L:3};
+renderer.localClippingEnabled=true;
+var bottle={g:new THREE.Group(),L:3,plane:new THREE.Plane(new THREE.Vector3(0,-1,0),2),mats:{},fill:-1.62};
 (function(){
-  var L=bottle.L,pts=[[0,-L],[.42,-L],[.52,-L+.18],[.52,-1.75],[.44,-1.35],[.2,-.95],[.16,-.4],[.2,0]].map(function(p){return new THREE.Vector2(p[0],p[1]);});
-  bottle.mat=new THREE.MeshStandardMaterial({color:0xcfeaff,roughness:.08,metalness:0,transparent:true,opacity:.6,side:THREE.DoubleSide,envMapIntensity:1.4});
-  var body=new THREE.Mesh(new THREE.LatheGeometry(pts,40),bottle.mat);body.castShadow=true;bottle.g.add(body);
-  bottle.labelMat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.55,side:THREE.DoubleSide});
-  var lab=new THREE.Mesh(new THREE.CylinderGeometry(.535,.535,1.1,28,1,true,-Math.PI*.55,Math.PI*1.1),bottle.labelMat);lab.position.y=-2.0;bottle.g.add(lab);scene.add(bottle.g);
+  function v2(a){return a.map(function(p){return new THREE.Vector2(p[0],p[1]);});}
+  var g=bottle.g,shape=[[0,-3],[.42,-3],[.5,-2.97],[.535,-2.86],[.535,-2.72],[.515,-2.66],[.515,-1.72],[.535,-1.66],[.52,-1.52],[.44,-1.3],[.3,-1.08],[.2,-.88],[.168,-.62],[.162,-.16],[.21,-.13],[.21,-.08],[.178,-.06],[.18,0]];
+  bottle.tint=new THREE.MeshStandardMaterial({color:0xcfeaff,roughness:.04,metalness:.2,transparent:true,opacity:.14,depthWrite:false,envMapIntensity:1.8});
+  var t=new THREE.Mesh(new THREE.LatheGeometry(v2(shape),48),bottle.tint);t.renderOrder=3;g.add(t);
+  var gls=new THREE.Mesh(new THREE.LatheGeometry(v2(shape),48),glassMat(.02));gls.renderOrder=4;g.add(gls);
+  /* 中の液体（傾けても水面は水平） */
+  var inner=[[0,-2.93],[.44,-2.92],[.49,-2.8],[.488,-1.6],[.41,-1.31],[.27,-1.07],[.17,-.86],[.138,-.6],[.135,-.2],[0,-.2]];
+  bottle.liquid=new THREE.Mesh(shade(new THREE.LatheGeometry(v2(inner),40),{y0:-2.93,rim:-.2},-2.93,-.6),bottle.tint);bottle.liquid.renderOrder=1;g.add(bottle.liquid);
+  bottle.surfMat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.03,metalness:.15,transparent:true,opacity:.9,envMapIntensity:1.6});
+  bottle.surf=new THREE.Mesh(new THREE.CircleGeometry(.485,40),bottle.surfMat);bottle.surf.rotation.x=-Math.PI/2;bottle.surf.position.y=bottle.fill;bottle.surf.renderOrder=2;g.add(bottle.surf);
+  /* 炭酸の泡 */
+  var n=60,pos=new Float32Array(n*3);bottle.bub=[];for(var i=0;i<n;i++){var an=i*2.4,r=i%3?Math.sqrt((i%17+.5)/17)*.42:.475;bottle.bub.push({x:Math.cos(an)*r,z:Math.sin(an)*r,y:-2.9+Math.random()*1.7,v:i%3?.25+Math.random()*.4:.01});}
+  var bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  bottle.pts=new THREE.Points(bg,new THREE.PointsMaterial({size:.06,map:spriteTex,transparent:true,depthWrite:false,opacity:.9,clippingPlanes:[bottle.plane]}));bottle.pts.frustumCulled=false;bottle.pts.renderOrder=2;g.add(bottle.pts);
+  bottle.labelMat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.45,side:THREE.FrontSide});
+  var lab=new THREE.Mesh(new THREE.CylinderGeometry(.522,.522,.9,40,1,true,-Math.PI*.62,Math.PI*1.24),bottle.labelMat);lab.position.y=-2.17;lab.renderOrder=5;lab.castShadow=true;g.add(lab);
+  /* 水滴 */
+  bottle.dew=new THREE.Mesh(new THREE.LatheGeometry(v2([[.541,-2.86],[.522,-2.66],[.522,-1.72],[.542,-1.66],[.526,-1.52],[.446,-1.3],[.31,-1.08]]),48),new THREE.MeshStandardMaterial({map:dewTex,transparent:true,depthWrite:false,roughness:.05,metalness:.1,opacity:.6,emissive:0x223344}));bottle.dew.renderOrder=6;g.add(bottle.dew);
+  /* キャップ */
+  bottle.capMat=new THREE.MeshStandardMaterial({color:0xcccccc,roughness:.3,metalness:.7,envMapIntensity:1.3});
+  bottle.cap=new THREE.Group();g.add(bottle.cap);
+  var cm=new THREE.Mesh(new THREE.CylinderGeometry(.205,.21,.2,32),bottle.capMat);cm.position.y=.06;cm.castShadow=true;bottle.cap.add(cm);
+  for(var k=0;k<28;k++){var a2=k/28*6.283,rib=new THREE.Mesh(new THREE.BoxGeometry(.018,.17,.018),bottle.capMat);rib.position.set(Math.cos(a2)*.21,.06,Math.sin(a2)*.21);rib.rotation.y=-a2;bottle.cap.add(rib);}
+  bottle.shadow=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false}));bottle.shadow.rotation.x=-Math.PI/2;bottle.shadow.position.y=.014;scene.add(bottle.shadow);
+  scene.add(g);
 })();
+function updateBottle(e,dt){
+  var p=bottle.g.position,up=e<.04;
+  bottle.plane.constant=p.y+bottle.fill*(1-e)+.6*e;
+  bottle.surf.visible=up;bottle.cap.visible=e<.12;
+  bottle.shadow.position.x=p.x;bottle.shadow.material.opacity=1-e;
+  bottle.dew.visible=!(state.temp==='hot'&&state.drink.hot);
+  bottle.pts.visible=!!state.drink.fizz;
+  if(state.drink.fizz){var a=bottle.pts.geometry.attributes.position.array;bottle.bub.forEach(function(b,i){b.y+=b.v*dt*(1+e*2);if(b.y>(up?bottle.fill-.02:-.3))b.y=-2.9;
+    var k=b.y>-1.6?Math.max(.28,1-(b.y+1.6)*1.3):1;a[i*3]=b.x*k;a[i*3+1]=b.y;a[i*3+2]=b.z*k;});bottle.pts.geometry.attributes.position.needsUpdate=true;}
+}
 var streamMat=new THREE.MeshStandardMaterial({color:0xbfe6ff,transparent:true,opacity:.7,depthWrite:false,side:THREE.DoubleSide,roughness:.05,envMapIntensity:1.6});
+function labelTex(d){
+  var c=cv(512,256),x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,'#fffdf6');g.addColorStop(1,'#eee6d4');x.fillStyle=g;x.fillRect(0,0,512,256);
+  x.fillStyle=d.label;x.fillRect(0,0,512,46);x.fillRect(0,214,512,42);x.fillStyle='#d8b45a';x.fillRect(0,48,512,5);x.fillRect(0,207,512,5);
+  var ff='"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif';x.textAlign='center';x.textBaseline='middle';
+  x.fillStyle='#fff';x.font='700 24px '+ff;x.fillText(d.fizz?'炭 酸 飲 料':'注ぐだけバー',256,24);
+  var fs=76;x.font='700 '+fs+'px '+ff;var w=x.measureText(d.name).width;if(w>250){fs=Math.floor(fs*250/w);x.font='700 '+fs+'px '+ff;}x.fillStyle='#2a2018';x.fillText(d.name,256,128);
+  x.fillStyle=hex(d.color);x.beginPath();x.arc(256,181,13,0,7);x.fill();x.strokeStyle='#8a7a5a';x.lineWidth=2;x.stroke();
+  var t=new THREE.CanvasTexture(c);t.anisotropy=8;return t;
+}
 function setBottleDrink(d){
-  bottle.mat.color.setHex(d.bottle);bottle.mat.opacity=d.bop;bottle.mat.transparent=d.bop<.99;
-  var c=cv(256,128),x=c.getContext('2d');x.fillStyle='#f7f3ea';x.fillRect(0,0,256,128);x.fillStyle=d.label;x.fillRect(0,0,256,18);x.fillRect(0,110,256,18);
-  var fs=d.name.length>6?26:(d.name.length>4?34:46);x.font='700 '+fs+'px "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(d.name,128,66);
-  if(bottle.labelMat.map)bottle.labelMat.map.dispose();bottle.labelMat.map=new THREE.CanvasTexture(c);bottle.labelMat.needsUpdate=true;
+  var tinted=d.id==='beer'||d.id==='redwine';
+  bottle.tint.color.setHex(d.bottle);bottle.tint.opacity=tinted?.45:.12;
+  var m=bottle.mats[d.id];if(!m){m=bottle.mats[d.id]=liquidMat(d);m.clippingPlanes=[bottle.plane];m.opacity=Math.max(.5,d.op);m.transparent=m.opacity<.99;m.depthWrite=m.opacity>=.9;}
+  bottle.liquid.material=m;
+  bottle.surfMat.color.setHex(d.color).lerp(new THREE.Color(0xffffff),d.op>.97?.1:.25);bottle.surfMat.opacity=Math.max(.55,d.op);
+  bottle.capMat.color.set(d.label);
+  if(bottle.labelMat.map)bottle.labelMat.map.dispose();bottle.labelMat.map=labelTex(d);bottle.labelMat.needsUpdate=true;
   streamMat.color.setHex(d.color);streamMat.opacity=Math.min(.9,d.op+.1);splashMat.color.setHex(d.color);
 }
 var streamGeo=new THREE.CylinderGeometry(.075,.055,1,12,1,true);streamGeo.translate(0,-.5,0);
@@ -872,13 +926,15 @@ function topSVG(id){
     salt:'<path d="M7 12h20l-4 18H11z" fill="none" stroke="#9fd3e2" stroke-width="2"/><g fill="#fff"><circle cx="7" cy="11" r="2.4"/><circle cx="12" cy="10" r="2.4"/><circle cx="17" cy="11" r="2.4"/><circle cx="22" cy="10" r="2.4"/><circle cx="27" cy="11" r="2.4"/></g>'}[id];
   return '<svg viewBox="0 0 34 34" aria-hidden="true">'+s+'</svg>';
 }
+function drinkSVG(d){var body='M13 8h8v7c0 3 6 5 6 11v20q0 4-4 4H11q-4 0-4-4V26c0-6 6-8 6-11z';
+  return '<svg class="drink-ico" viewBox="0 0 34 52" aria-hidden="true"><path d="'+body+'" fill="rgba(200,230,245,.16)"/><path d="M8.5 23h17q.8 1.5.8 3.5v19.5q0 2.8-3 2.8H11q-3 0-3-2.8V26.500q0-2 .5-3.500z" fill="'+hex(d.color)+'" fill-opacity="'+Math.max(.55,d.op)+'"/><rect x="7" y="31" width="20" height="11" fill="'+d.label+'"/><rect x="7" y="35" width="20" height="3" fill="#fff" opacity=".85"/><path d="'+body+'" fill="none" stroke="#b9dbe8" stroke-width="1.2"/><path d="M11 27v19" stroke="#fff" stroke-width="2.200" stroke-linecap="round" opacity=".55"/><rect x="12" y="3" width="10" height="5" rx="1.500" fill="'+d.label+'" stroke="#dfe9ee" stroke-width=".8"/>'+(d.fizz?'<g fill="#fff" opacity=".8"><circle cx="20" cy="28" r="1"/><circle cx="23" cy="45" r="1.300"/><circle cx="17" cy="46" r=".8"/></g>':'')+'</svg>';}
 function buildLists(){
   var lc=$('#list-cont');lc.innerHTML='';
   CONTS.forEach(function(c){var b=document.createElement('button');b.className='chip';b.dataset.id=c.id;b.setAttribute('aria-pressed',String(c===state.cont));
     b.innerHTML=contSVG(c)+'<span>'+c.name+'<br><small style="color:var(--muted)">'+c.cap+'ml</small></span>';b.onclick=function(){pickCont(c.id)};lc.appendChild(b);});
   var ld=$('#list-drink');ld.innerHTML='';
   DRINKS.forEach(function(d){var b=document.createElement('button');b.className='chip';b.dataset.id=d.id;b.setAttribute('aria-pressed',String(d===state.drink));
-    b.innerHTML='<span class="swatch" style="background:'+hex(d.color)+(d.op<.6?';opacity:.8':'')+'"></span><span>'+d.name+'</span>'+(d.hot?'<span class="hotmark">HOT可</span>':'');b.onclick=function(){pickDrink(d.id)};ld.appendChild(b);});
+    b.innerHTML=drinkSVG(d)+'<span>'+d.name+'</span>'+(d.hot?'<span class="hotmark">HOT可</span>':'');b.onclick=function(){pickDrink(d.id)};ld.appendChild(b);});
   var lt=$('#list-top');lt.innerHTML='';
   TOPPINGS.forEach(function(t){var b=document.createElement('button');b.className='chip';b.dataset.id=t.id;b.setAttribute('aria-pressed',String(!!state.tops[t.id]));
     b.innerHTML='<span class="top-ico">'+topSVG(t.id)+'</span><span>'+t.name+'</span>';b.onclick=function(){pickTop(t.id)};lt.appendChild(b);});
@@ -907,7 +963,7 @@ var tabs=document.querySelectorAll('.tab');
 tabs.forEach(function(t){t.onclick=function(){showTab(t.dataset.tab)}});
 function showTab(n){state.shown=n;tabs.forEach(function(t){t.setAttribute('aria-selected',String(t.dataset.tab===n))});['cont','drink','top','orders'].forEach(function(k){$('#sheet-'+k).hidden=(k!==n)});}
 var toastT=0;function toast(m,bad){var t=$('#toast');t.textContent=m;t.className=(bad?'bad ':'')+'show';clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show')},2300);}
-$('#snd').onclick=function(){Snd.init();Snd.on=!Snd.on;Snd.setOn(Snd.on);this.textContent=Snd.on?'音 ON':'音 OFF';this.setAttribute('aria-pressed',String(Snd.on));};
+$('#snd').onclick=function(){Snd.init();Snd.on=!Snd.on;Snd.setOn(Snd.on);this.setAttribute('aria-pressed',String(Snd.on));};
 
 function setPouring(v){if(v===state.pouring)return;state.pouring=v;$('#btnPour').classList.toggle('on',v);
   if(v){Snd.init();Snd.visc=state.drink.v;Snd.startPour();}else{Snd.stopPour(state.pourK>.7);}}
@@ -924,7 +980,7 @@ $('#btnRemake').onclick=function(){remake(cust.sel);};
 
 /* ============ 遊び方・更新情報・要望・X投稿 ============ */
 var SITE_URL='https://asashia-collab.github.io/chushigu-bar-site2/';
-var TITLES={help:'遊び方',news:'更新情報',req:'要望を送る'},opener=null;
+var TITLES={help:'遊び方',news:'更新情報',req:'要望を送る',dev:'開発者'},opener=null;
 function openModal(k,from){setPouring(false);opener=from;Object.keys(TITLES).forEach(function(n){$('#m-'+n).hidden=n!==k});$('#m-title').textContent=TITLES[k];$('#modal').hidden=false;$('#m-close').focus();}
 function closeModal(){$('#modal').hidden=true;if(opener)opener.focus();}
 document.querySelectorAll('[data-modal]').forEach(function(b){b.onclick=function(){openModal(b.dataset.modal,b)}});
@@ -1065,7 +1121,7 @@ function frame(){
   camera.position.set(cam.target.x+Math.sin(cam.az)*Math.cos(cam.el)*cam.dist,cam.target.y+Math.sin(cam.el)*cam.dist,cam.target.z+Math.cos(cam.az)*Math.cos(cam.el)*cam.dist);camera.lookAt(cam.target);
   state.pourK+=((state.pouring?1:0)-state.pourK)*Math.min(1,dt*(state.pouring?4.2:5));
   var k=state.pourK,e=k*k*(3-2*k),parkX=cam.baseDist>17?3.0:3.5,pourX=.25,pourY=c.rim+.95,parkY=bottle.L;
-  bottle.g.position.set(parkX+(pourX-parkX)*e,parkY+(pourY-parkY)*e,0);bottle.g.rotation.z=e*(115*Math.PI/180);
+  bottle.g.position.set(parkX+(pourX-parkX)*e,parkY+(pourY-parkY)*e,0);bottle.g.rotation.z=e*(115*Math.PI/180);updateBottle(e,dt);
   var flowing=state.pouring&&k>.82;
   if(flowing&&!G.drain){
     addML(G,state.drink,c.flow*dt);Snd.pourLevel=glassPct(G);Snd.visc=state.drink.v;
