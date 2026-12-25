@@ -168,6 +168,13 @@ a.pill-btn{text-decoration:none;display:inline-block}
 #snd[aria-pressed="true"] .off,#snd[aria-pressed="false"] .on{display:none}
 .chip .drink-ico{width:34px;height:52px}
 @media (max-width:760px){#hud-top .pill-btn.icon{width:36px;height:36px;padding:0;font-size:17px}.pill-btn.icon svg{width:19px;height:19px}#hud-top h1 small{display:none}.hud-btns{gap:6px}}
+.tbadge{display:inline-block;margin-left:8px;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;color:#fff;white-space:nowrap;vertical-align:1px}
+.tbadge.hot{background:#d9480f}.tbadge.ice{background:#1971c2}
+.xlink{display:flex;align-items:center;gap:14px;margin-top:8px;padding:12px 14px;border-radius:14px;background:#222;border:1px solid var(--line);color:#fff;text-decoration:none;min-width:0}
+.xlink:hover{border-color:var(--water)}
+.xlink .xmark{width:40px;height:40px;flex:none;display:grid;place-items:center;background:#000;font-size:24px;line-height:1}
+.xlink b{display:block;font-size:16px;line-height:1.4}.xlink small{display:block;font-size:13px;color:#b0b0b0;overflow-wrap:anywhere}
+.credit a{color:var(--water)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
@@ -227,7 +234,7 @@ a.pill-btn{text-decoration:none;display:inline-block}
       <h3>提供の記録</h3>
       <ul class="orders" id="list-orders"></ul>
       <div class="empty" id="orders-empty">まだ提供していません。</div>
-      <p class="credit">開発：朝シア・うーたん<br>注ぐ音は、実際に録音された水を注ぐ音（bpiyush/SoundOfWater、MIT License）を使っています。そのほかの効果音は、録音されたCC0素材（SFX Kit by Wyzowl）です。炭酸の泡の音は、録音された泡の音を重ねて作っています。</p>
+      <p class="credit">開発：朝シア・うーたん（<a href="https://x.com/Asashia_u_tan52" target="_blank" rel="noopener">X</a>）<br>注ぐ音は、実際に録音された水を注ぐ音（bpiyush/SoundOfWater、MIT License）を使っています。そのほかの効果音は、録音されたCC0素材（SFX Kit by Wyzowl）です。炭酸の泡の音は、録音された泡の音を重ねて作っています。</p>
     </section>
   </aside>
 </div>
@@ -246,7 +253,7 @@ a.pill-btn{text-decoration:none;display:inline-block}
       <h3>画面上の記号</h3><ul><li>？＝遊び方／ベル＝更新情報／封筒＝要望を送る</li><li>𝕏＝Xに投稿／&lt;&gt;＝開発者／スピーカー＝音のオン・オフ</li></ul>
     </div>
     <div id="m-news" hidden>
-      <h3>2026年12月25日</h3><ul><li>画面上のボタンを記号に変えました。</li><li>グラスの隣のボトルと、中身の一覧の絵をリアルにしました。</li></ul>
+      <h3>2026年12月25日</h3><ul><li>画面上のボタンを記号に変えました。</li><li>グラスの隣のボトルと、中身の一覧の絵をリアルにしました。</li><li>お客さんの注文に、ホットかアイスかの表示を追加しました。</li><li>開発者のところにXのリンクを追加しました。</li></ul>
       <h3>2026年12月24日</h3><ul><li>飲み物の質感を改良しました（果肉、泡、水面、水滴）。</li><li>しゅわしゅわの音は、炭酸の飲み物のときだけ鳴るようにしました。</li><li>ホットとアイスを選べるようになりました。ホットは湯気が出ます。</li><li>お客さんが飲み物を飲むようになりました。ホットは「あっつ！」となります。</li><li>画面を見やすくし、注文のチェック表示を追加しました。</li><li>開発者の記載を追加しました。</li></ul>
       <h3>2026年12月22日</h3><ul><li>すべての容器で「ちょうどいい」の判定と注ぐ時間をそろえました（泡も量に入ります）。</li><li>飾りを11種類追加しました（全21種類）。</li><li>遊び方、更新情報、要望フォーム、Xへの投稿を追加しました。</li></ul>
       <h3>2026年12月21日</h3><ul><li>容器・中身・飾りを追加し、質感を改良しました。</li><li>お客さんが3Dで登場し、まちがえると怒るようになりました。</li><li>作り直しボタンを追加し、注ぐ音を本物の録音にしました。</li></ul>
@@ -256,6 +263,7 @@ a.pill-btn{text-decoration:none;display:inline-block}
     <div id="m-dev" hidden>
       <p>「注ぐだけバー」の開発者</p>
       <p style="font-size:20px;font-weight:700;color:var(--amber)">朝シア・うーたん</p>
+      <a class="xlink" href="https://x.com/Asashia_u_tan52" target="_blank" rel="noopener"><span class="xmark" aria-hidden="true">𝕏</span><span><b>X</b><small>x.com/Asashia_u_tan52</small></span></a>
     </div>
     <div id="m-req" hidden>
       <p>欲しい機能や、追加してほしいものを書いてください。</p>
@@ -801,22 +809,23 @@ function buildFigure(L){
 var cust={wait:[],leaving:[],sel:null,n:0};
 var customerRoots=[];
 function seatX(i){return SEATS[i]*cam.seatK;}
-function reqText(o){var c=byId(CONTS,o.cont),canHot=o.drinks.every(function(id){return byId(DRINKS,id).hot});return {temp:o.hot?'ホット':(canHot?'アイス':''),cont:c.name,drink:o.drinks.map(function(id){return byId(DRINKS,id).name}).join(' + '),tops:o.tops.map(function(id){return byId(TOPPINGS,id).name})};}
+function reqText(o){var c=byId(CONTS,o.cont);return {temp:o.hot?'ホット':'アイス',cont:c.name,drink:o.drinks.map(function(id){return byId(DRINKS,id).name}).join(' + '),tops:o.tops.map(function(id){return byId(TOPPINGS,id).name})};}
 function drawBubble(o){
   var f=o.fig,r=reqText(o),c=cv(512,340),x=c.getContext('2d'),angry=o.mood==='angry',sel=(cust.sel===o);
   var col=angry?'#d6382a':(sel?'#e39a1f':'#9aa5ab');
-  x.fillStyle=angry?'#fff0ee':'#ffffff';x.strokeStyle=col;x.lineWidth=sel||angry?10:6;
+  var bg=angry?'#fff0ee':((o.say||o.mood!=='wait')?'#ffffff':(o.hot?'#fff1e8':'#eaf6ff'));x.fillStyle=bg;x.strokeStyle=col;x.lineWidth=sel||angry?10:6;
   function rr(px,py,w,h,rad){x.beginPath();x.moveTo(px+rad,py);x.arcTo(px+w,py,px+w,py+h,rad);x.arcTo(px+w,py+h,px,py+h,rad);x.arcTo(px,py+h,px,py,rad);x.arcTo(px,py,px+w,py,rad);x.closePath();}
   rr(10,10,492,276,36);x.fill();x.stroke();
-  x.beginPath();x.moveTo(226,284);x.lineTo(256,336);x.lineTo(290,284);x.fillStyle=angry?'#fff0ee':'#fff';x.fill();x.strokeStyle=col;x.stroke();
-  x.fillStyle=angry?'#fff0ee':'#fff';x.fillRect(236,282,44,8);
+  x.beginPath();x.moveTo(226,284);x.lineTo(256,336);x.lineTo(290,284);x.fillStyle=bg;x.fill();x.strokeStyle=col;x.stroke();
+  x.fillStyle=bg;x.fillRect(236,282,44,8);
   x.textAlign='center';x.textBaseline='middle';var ff='"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif';
   var lines;
   if(angry){lines=[[o.who+'さん「ちがう！」','#d6382a',40],[o.reason||'',  '#7a2a22',32],['作り直して！','#d6382a',34]];}
-  else lines=[[o.who+'さん','#555',32],[r.cont+'で','#222',40],[(r.temp?r.temp+'の':'')+r.drink,o.hot?'#d9480f':(r.temp?'#1971c2':'#c0392b'),42],[r.tops.length?r.tops.join('・')+'つき':'飾りなし','#555',30]];
+  else lines=[[o.who+'さん','#555',28],['','#fff',1],[r.cont+'で','#222',36],[r.drink,'#222',40],[r.tops.length?r.tops.join('・')+'つき':'飾りなし','#555',27]];
   if(o.say)lines=[[o.say[0],o.say[1],o.say[2]||76]];
-  var ys=o.say?[150]:(angry?[70,140,215]:[56,112,170,228]);
+  var ys=o.say?[150]:(angry?[70,140,215]:[44,101,160,208,255]);
   lines.forEach(function(L,i){var fs=L[2];x.font='700 '+fs+'px '+ff;var w=x.measureText(L[0]).width;if(w>450){fs=Math.floor(fs*450/w);x.font='700 '+fs+'px '+ff;}x.fillStyle=L[1];x.fillText(L[0],256,ys[i]);});
+  if(!o.say&&!angry){x.fillStyle=o.hot?'#e8590c':'#1c7ed6';rr(131,70,250,62,31);x.fill();x.fillStyle='#fff';x.font='700 44px '+ff;x.fillText(o.hot?'♨ ホット':'❄ アイス',256,103);}
   if(f.bubble.material.map)f.bubble.material.map.dispose();f.bubble.material.map=new THREE.CanvasTexture(c);f.bubble.material.needsUpdate=true;
 }
 function setMouth(o,k){o.fig.mouth.material.map=MOUTH[k];o.fig.mouth.material.needsUpdate=true;}
@@ -1090,11 +1099,11 @@ function remake(cu){
 function renderWait(){
   var ul=$('#list-wait');ul.innerHTML='';
   cust.wait.forEach(function(o){var r=reqText(o),li=document.createElement('li');li.setAttribute('aria-current',String(o===cust.sel));if(o.mood==='angry')li.className='angry';
-    var head='<span class="no">'+o.who.charAt(0)+'</span><span class="t">'+o.who+'さん</span><span class="st">'+(o.mood==='angry'?'怒っています':(o===cust.sel?'対応中':'待ち'))+'</span>';
-    var sum='<span class="m">'+r.cont+'／'+(r.temp?r.temp+'の':'')+r.drink+(r.tops.length?'／'+r.tops.join('・'):'')+(o.mood==='angry'?'<br>'+o.reason:'')+'</span>';
+    var head='<span class="no">'+o.who.charAt(0)+'</span><span class="t">'+o.who+'さん<span class="tbadge '+(o.hot?'hot':'ice')+'">'+(o.hot?'♨ ホット':'❄ アイス')+'</span></span><span class="st">'+(o.mood==='angry'?'怒っています':(o===cust.sel?'対応中':'待ち'))+'</span>';
+    var sum='<span class="m">'+r.cont+'／'+r.drink+(r.tops.length?'／'+r.tops.join('・'):'')+(o.mood==='angry'?'<br>'+o.reason:'')+'</span>';
     if(o===cust.sel&&o.mood!=='angry'&&state.glass){var j=judge(o,state.glass),has=state.glass.layers.length>0;
       var row=function(ok,k,v){return '<span class="ck'+(ok?' ok':'')+'"><i>'+(ok?'✓':'・')+'</i><b>'+k+'</b><span>'+v+'</span></span>';};
-      li.innerHTML=head+'<span class="checks">'+row(j.okC,'容器',r.cont)+row(j.okD,'中身',r.drink)+(r.temp?row(has&&j.okH,'温度',r.temp):'')+row(j.okT,'飾り',r.tops.length?r.tops.join('・'):'なし')+row(j.okF,'量','80〜97%')+'</span>';
+      li.innerHTML=head+'<span class="checks">'+row(j.okC,'容器',r.cont)+row(j.okD,'中身',r.drink)+row(has&&j.okH,'温度',r.temp)+row(j.okT,'飾り',r.tops.length?r.tops.join('・'):'なし')+row(j.okF,'量','80〜97%')+'</span>';
     }else li.innerHTML=head+sum;
     if(o.mood==='angry'){var bt=document.createElement('button');bt.className='mini';bt.textContent='作り直す';bt.onclick=function(e){e.stopPropagation();remake(o);};li.appendChild(bt);}
     li.onclick=function(){selectCust(o);};ul.appendChild(li);});
